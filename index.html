@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История Пермского края</title>
+<style>
+:root{
+  --green:#1f5c3d;
+  --green-dark:#123f29;
+  --gold:#d9a441;
+  --cream:#faf6ee;
+  --ink:#2b2b2b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Georgia',serif;background:var(--cream);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif}
+/* ---------- HERO ---------- */
+.hero{
+  background:linear-gradient(160deg,#1f5c3d 0%,#2e7d52 55%,#d9a441 160%);
+  color:#fff;text-align:center;padding:70px 20px 80px;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:1px}
+.hero .motto{
+  font-style:italic;font-size:1.15rem;margin-top:14px;opacity:.92;letter-spacing:.5px
+}
+.hero .divider{width:90px;height:3px;background:var(--gold);margin:22px auto 0;border-radius:2px}
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:10;background:var(--green-dark);
+  display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:10px 12px;
+}
+nav a{
+  color:#f4ead6;text-decoration:none;padding:8px 16px;border-radius:20px;
+  font-family:Verdana,sans-serif;font-size:.85rem;transition:.25s;
+}
+nav a:hover{background:var(--gold);color:var(--green-dark)}
+/* ---------- SECTIONS ---------- */
+section{max-width:1000px;margin:0 auto;padding:60px 22px}
+section h2{
+  font-size:2rem;color:var(--green);margin-bottom:8px;
+  border-left:6px solid var(--gold);padding-left:14px
+}
+section p.lead{margin-bottom:26px;color:#555;font-size:1.05rem}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{
+  background:#fff;border-radius:14px;padding:26px;
+  box-shadow:0 4px 14px rgba(31,92,61,.10);border-top:4px solid var(--gold);
+}
+.card h3{color:var(--green);margin-bottom:10px;font-size:1.2rem}
+.card p{font-size:.97rem}
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative;margin-top:10px;padding-left:34px}
+.timeline::before{
+  content:'';position:absolute;left:10px;top:6px;bottom:6px;width:3px;
+  background:var(--gold);border-radius:2px
+}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-item::before{
+  content:'';position:absolute;left:-31px;top:6px;width:15px;height:15px;
+  background:var(--green);border:3px solid var(--gold);border-radius:50%
+}
+.tl-item .year{
+  font-weight:bold;color:var(--green);font-size:1.15rem;font-family:Verdana,sans-serif
+}
+.tl-item p{margin-top:4px}
+/* ---------- TABS ---------- */
+.tabs-nav{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px
+}
+.tabs-nav button{
+  font-family:Verdana,sans-serif;font-size:.92rem;cursor:pointer;
+  padding:10px 20px;border-radius:24px;border:2px solid var(--green);
+  background:#fff;color:var(--green);transition:.25s
+}
+.tabs-nav button:hover{background:#e8f2ec}
+.tabs-nav button.active{background:var(--green);color:#fff}
+.tab-panel{display:none;animation:fade .35s ease}
+.tab-panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.city-facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;
+  margin:20px 0
+}
+.city-facts div{
+  background:#f2ecdd;border-radius:10px;padding:14px 16px;font-size:.95rem
+}
+.city-facts b{color:var(--green);display:block;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.6px;font-family:Verdana,sans-serif;margin-bottom:4px}
+.tab-panel blockquote{
+  border-left:4px solid var(--gold);background:#fff;padding:14px 18px;border-radius:0 10px 10px 0;
+  font-style:italic;color:#5a5a5a;margin-top:18px
+}
+/* ---------- FOOTER ---------- */
+footer{
+  background:var(--green-dark);color:#e9e2cf;text-align:center;
+  padding:34px 20px;font-size:.9rem;margin-top:40px
+}
+footer .gold{color:var(--gold)}
+@media(max-width:600px){
+  .timeline{padding-left:26px}
+  .tl-item::before{left:-25px;width:11px;height:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>История Пермского края</h1>
+  <p class="motto">«Прощать, призывать, защищать и умирать»</p>
+  <div class="divider"></div>
+</header>
+
+<nav>
+  <a href="#era-1">Древняя эпоха</a>
+  <a href="#era-2">Пермь Великая</a>
+  <a href="#era-3">Заводской край</a>
+  <a href="#timeline">Таймлайн</a>
+  <a href="#cities">Города</a>
+  <a href="#heritage">Наследие</a>
+</nav>
+
+<section id="era-1">
+  <h2>Древняя эпоха</h2>
+  <p class="lead">Первые люди пришли на Прикамье десятки тысяч лет назад.</p>
+  <div class="card-grid">
+    <div class="card"><h3>Стоянки каменного века</h3>
+      <p>Древнейшие следы человека в Прикамье — стоянки у села Егово и в пещерах среднего течения Камы — датируются примерно 40–50 тысячами лет назад. Здесь жили охотники на мамонта и северного оленя.</p></div>
+    <div class="card"><h3>Пермский звериный стиль</h3>
+      <p>В VII–I веках до н. э. на берегах Камы сложился знаменитый пермский звериный стиль — бронзовые фигурки людей, медведей и птиц с раскрытыми крыльями. Мифический «ящер» Прикамья стал символом края.</p></div>
+    <div class="card"><h3>Племена Прикамья</h3>
+      <p>В железном веке земли населяли предки современных коми-пермяков и удмуртов — родственные племена угро-финнов. Их кузнецы славились умением плавить железо из местной болотной руды.</p></div>
+  </div>
+</section>
+
+<section id="era-2">
+  <h2>Пермь Великая и Русское государство</h2>
+  <p class="lead">Средневековое княжество, принявшее христианство раньше Сибири.</p>
+  <div class="card-grid">
+    <div class="card"><h3>Пермь Великая</h3>
+      <p>Так в летописях называли земли по верхнему Прикамью. К XII веку здесь уже существовали укреплённые городки, а металл и пушнина уходили по рекам в Новгород и на Волгу.</p></div>
+    <div class="card"><h3>Святитель Стефан Пермский</h3>
+      <p>В 1379–1383 годах Стефан Пермский крестил коми-пермяков и создал особую древнепермскую азбуку — один из первых письменных алфавитов для народов севера Евразии.</p></div>
+    <div class="card"><h3>Чердынь — первая столица</h3>
+      <p>Чердынь на реке Колве считалась главным городом Перми Великой. Отсюда русский Север шагал на восток — в Сибирь.</p></div>
+  </div>
+</section>
+
+<section id="era-3">
+  <h2>Заводской край</h2>
+  <p class="lead">Как купцы и промышленники превратили Прикамье в кузницу России.</p>
+  <div class="card-grid">
+    <div class="card"><h3>Строгановы и поход Ермака</h3>
+      <p>В 1558 году Иван Грозный отдал солепромышленникам Строгановым огромные земли Прикамья. Именно их люди в 1581–1582 годах отправили в поход на Сибирь казаков атамана Ермака.</p></div>
+    <div class="card"><h3>Медная революция</h3>
+      <p>В 1723 году на реке Егошихе по указу Петра I заложили медеплавильный завод. Посёлок при нём стал городом Пермью, а в 1781 году Екатерина II сделала его центром огромной Пермской губернии.</p></div>
+    <div class="card"><h3>Мотовилиха и Мамонтов</h3>
+      <p>Пермские пушечные заводы снабжали армию стволами, а в конце XIX века пермяк Иван Пастухов нашёл уникальную нефть с феноменальным дебитом — «доктора нефть», лечившую даже скот.</p></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>Таймлайн: 14 вех истории</h2>
+  <p class="lead">От крестителя коми-пермяков до современного края.</p>
+  <div class="timeline">
+    <div class="tl-item"><span class="year">1379 год</span><p>Святитель Стефан Пермский начинает просвещение коми-пермяков и создаёт древнепермскую азбуку.</p></div>
+    <div class="tl-item"><span class="year">1472 год</span><p>Пермь Великая окончательно входит в состав Русского государства.</p></div>
+    <div class="tl-item"><span class="year">1558 год</span><p>Строгановы получают земли по Каме и Чусовой.</p></div>
+    <div class="tl-item"><span class="year">1581–1582 годы</span><p>Поход Ермака в Сибирь начинается со строгановских вотчин.</p></div>
+    <div class="tl-item"><span class="year">1723 год</span><p>Пётр I основывает Егошихинский медеплавильный завод.</p></div>
+    <div class="tl-item"><span class="year">1781 год</span><p>Екатерина II учреждает Пермскую губернию; Пермь становится губернским центром.</p></div>
+    <div class="tl-item"><span class="year">1876 год</span><p>Открыт Уральский горнозаводской канал — в Прикамье приходит железная дорога.</p></div>
+    <div class="tl-item"><span class="year">1896 год</span><p>Уральский заводчик Иван Пастухов находит «докторскую» нефть у Пятого километра.</p></div>
+    <div class="tl-item"><span class="year">1918–1919 годы</span><p>Прикамье — арена ожесточённых боёв Гражданской войны; в декабре 1918 года Красная армия сдаёт Пермь колчаковцам.</p></div>
+    <div class="tl-item"><span class="year">1940–1957 годы</span><p>Город носит имя Молотов; сюда эвакуированы десятки заводов, выплавлявших сталь войны.</p></div>
+    <div class="tl-item"><span class="year">1954 год</span><p>Пущена Камская ГЭС — Пермь получает своё «море».</p></div>
+    <div class="tl-item"><span class="year">1988 год</span><p>Открывается единственный в России музей «Пермь-36» — бывший лагерь для политзаключённых.</p></div>
+    <div class="tl-item"><span class="year">2005 год</span><p>Образован Пермский край в результате слияния Пермской области и Коми-Пермяцкого автономного округа.</p></div>
+    <div class="tl-item"><span class="year">2006 год</span><p>Купцы Морозовы открывают знаменитую кунгурскую пещеру для путешественников — она становится одной из главных достопримечательностей края.</p></div>
+  </div>
+</section>
+
+<section id="cities">
+  <h2>Города Пермского края</h2>
+  <p class="lead">Шесть городов — шесть характеров: от соляной столицы до «сердца уральской атомной энергетики».</p>
+
+  <div class="tabs-nav">
+    <button class="active" data-tab="tab-perm">Пермь</button>
+    <button data-tab="tab-berezniki">Березники</button>
+    <button data-tab="tab-solikamsk">Соликамск</button>
+    <button data-tab="tab-kungur">Кунгур</button>
+    <button data-tab="tab-cherdyn">Чердынь</button>
+    <button data-tab="tab-chusovoy">Чусовой</button>
+  </div>
+
+  <!-- ПЕРМЬ -->
+  <div class="tab-panel active" id="tab-perm">
+    <h3>Пермь — край на краю</h3>
+    <p>Город вырос при Егошихинском медеплавильном заводе Петра I и в 1781 году получил имя, взятое по прихоти императрицы Екатерины II от названия древней «Перми». В 1781–1796 годах здесь даже даровалась резиденция наместника — город был столицей огромной губернии, протянувшейся от Урала до Сибири. «Пермь» — на башкирском «город на краю», отсюда и фраза поэта Петра Вяземского про «Пермь, Сибирь».</p>
+    <div class="city-facts">
+      <div><b>Основана</b>1723 год (завод), 1781 — статус города</div>
+      <div><b>Население</b>около 1 млн человек</div>
+      <div><b>Гордость</b>Пермский театр оперы и балета, легендарный ТЭФ — Тульский трубный завод</div>
+      <div><b>Символ</b>медведь с золотой короной на гербе</div>
+    </div>
+    <p>Сегодня Пермь — миллионник, студенческий и театральный центр Урала. Местные с гордостью вспоминают «Уралет», архитектора Кавалеридзе и знаменитую пермскую «сборку «Пермь. Материки» 1990-х — Пермь заново открыла себя как культурный край на Каме.</p>
+    <blockquote>«Пермь — это Урал на Каме: город-завод, город-порт, город-театр».</blockquote>
+  </div>
+
+  <!-- БЕРЕЗНИКИ -->
+  <div class="tab-panel" id="tab-berezniki">
+    <h3>Березники — подземная столица калия</h3>
+    <p>Город назван по имени небольшого завода «Березниковский содовый», построенного в 1883 году у села Березники. Под ним — крупнейшие в мире залежи калийных солей Верхнекамского месторождения: их извлекают шахтным способом с глубины до 400 метров.</p>
+    <div class="city-facts">
+      <div><b>Статус города</b>1932 год</div>
+      <div><b>Население</b>около 130 тысяч человек</div>
+      <div><b>Промышленность</b>калийные соли (БКРУ-1, БКРУ-2), титан, магний</div>
+      <div><b>Легенда</b>подземные пещеры-выработки, «Пороги» и камерная высота 200 метров</div>
+    </div>
+    <p>Березники известны и смелыми инженерными проектами: в 1930-е годы здесь работал первый в СССР магниевый завод. Город стоит на возвышенности над Камой — весной пейзаж «соль в лесу» особенно эффектен.</p>
+    <blockquote>«Березники — это город на соляном фундаменте: под улицами на глубине сотен метров светятся лампы рудников».</blockquote>
+  </div>
+
+  <!-- СОЛИКАМСК -->
+  <div class="tab-panel" id="tab-solikamsk">
+    <h3>Соликамск — соляная столица Прикамья</h3>
+    <p>Основанный в 1430 году город назван по солеварне на реке Соликамке. До XVIII века Соликамск — главный «соляной монетный двор» России: вываренная здесь соль шла в казну и на соляные дворы всей страны. Именно отсюда стартовали строгановские соляные и солеваренные вотчины.</p>
+    <div class="city-facts">
+      <div><b>Основан</b>1430 год</div>
+      <div><b>Население</b>около 90 тысяч человек</div>
+      <div><b>Промышленность</b>магний, редкие металлы (завод «Соликамскмагний»)</div>
+      <div><b>Жемчужина</b>Храм Крестовоздвиженский (1691–1704) — памятник строгановского барокко</div>
+    </div>
+    <p>Старейший город края сохранил целый ансамбль церквей XVII–XVIII веков. Здесь же — краеведческий музей и картинная галерея, а рядом — «Усолье», где варили знаменитую строгановскую соль.</p>
+    <blockquote>«Соликамск варил соль, которой Россия платила дань даже сибирским ханствам».</blockquote>
+  </div>
+
+  <!-- КУНГУР -->
+  <div class="tab-panel" id="tab-kungur">
+    <h3>Кунгур — город купцов и пещер</h3>
+    <p>Кунгур основан в 1663 году у впадения рек Кунгурки и Ирени в Сылву. В XVIII веке город пережил знаменитое «курганское дело»: за упрямую оборону от Пугачёва в 1774 году кунгурцы получили от Екатерины II право на купеческий герб с кузнечным молотом.</p>
+    <div class="city-facts">
+      <div><b>Основан</b>1663 год</div>
+      <div><b>Население</b>около 60 тысяч человек</div>
+      <div><b>Чудо света</b>Кунгурская ледяная пещера — 5700 метров ходов, единственная гипсовая пещера России, оборудованная для туристов</div>
+      <div><b>Промышленность</b>кожа (купеческие «кожевники»), машиностроение, ремесла</div>
+    </div>
+    <p>Кунгурская пещера — одна из первых «туристических Мекк» Урала: её описывали ещё путешественники XVIII века, а в XX веке пещеру посетил сам Гагарин. Зимой здесь проходят фестиваль льда и снега «Ледовые фантазии».</p>
+    <blockquote>«Кунгурская пещера — ледяной собор под гипсовым сводом, который ещё в XIX веке называли восьмым чудом России».</blockquote>
+  </div>
+
+  <!-- ЧЕРДЫНЬ -->
+  <div class="tab-panel" id="tab-cherdyn">
+    <h3>Чердынь — древняя столица Перми Великой</h3>
+    <p>Первое упоминание Чердыни — 1451 год, хотя поселение здесь существовало раньше. Город на реке Колве был центром Перми Великой: здесь сидели князья, чеканили монету и стоял кремль. Через Чердынь шла «Строгановская дорога» в Сибирь.</p>
+    <div class="city-facts">
+      <div><b>Первое упоминание</b>1451 год</div>
+      <div><b>Население</b>около 4,5 тысяч человек</div>
+      <div><b>Символ</b>соборы на холме и легендарный «каменный город» — чердынская цитадель</div>
+      <div><b>Музеи</b>крайний на северо-востоке края краеведческий музей им. Пушкина</div>
+    </div>
+    <p>Каждый год сюда съезжаются к археологам — в округе открыты сотни древних городищ и жертвенных мест. Чердынь считается самым «древнерусским» городом края: каменные палаты и церкви XVI–XVII веков здесь соседствуют с тайгой.</p>
+    <blockquote>«Чердынь — ворота в Сибирь: через неё шёл и Ермак, и безвестные сибирские землепроходцы».</blockquote>
+  </div>
+
+  <!-- ЧУСОВОЙ -->
+  <div class="tab-panel" id="tab-chusovoy">
+    <h3>Чусовой — металл и железная дорога</h3>
+    <p>Город основан в 1878 году как посёлок при металлургическом заводе на реке Чусовой, где река делает резкий поворот между скал — знаменитые «бойцы» и скалы-останцы по берегам вдохнули жизнь в местный пейзаж.</p>
+    <div class="city-facts">
+      <div><b>Основан</b>1878 год (завод), статус города — 1933</div>
+      <div><b>Население</b>около 40 тысяч человек</div>
+      <div><b>Промышленность</b>металлургический завод, прокат, мосты и шпалы</div>
+      <div><b>Природа</b>скалы Чусовой — «каменные бойцы» и природные памятники края</div>
+    </div>
+    <p>Чусовой славится и спортивной школой: местные лыжники и конькобежцы вырастили олимпийских чемпионов, а вокруг города — десятки километров лыжных трасс по берегам реки.</p>
+    <blockquote>«Чусовой — город, где скалы над рекой выстроились в батальоны: их так и называют — бойцы».</blockquote>
+  </div>
+</section>
+
+<section id="heritage">
+  <h2>Культурное наследие</h2>
+  <p class="lead">Что из этого стоит увидеть хотя бы раз.</p>
+  <div class="card-grid">
+    <div class="card"><h3>Пермский звериный стиль</h3>
+      <p>Бронзовые «ящеры» и медведи — символ края. Хранятся в Пермском краеведческом музее и Музее пермских древностей.</p></div>
+    <div class="card"><h3>Коми-пермяки</h3>
+      <p>Коренной народ края живёт на западе — в Коми-Пермяцком округе. Их язык — ровесник Стефановской азбуки.</p></div>
+    <div class="card"><h3>Парма</h3>
+      <p>Густые еловые леса, кочующие с севера края до юга, — вечный герой песен и легенд Прикамья.</p></div>
+    <div class="card"><h3>Камские просторы</h3>
+      <p>Кама — главная река края: ГЭС, «Пермское море», пароходы и прачечные причалы XIX века.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="gold">◆</span> История Пермского края — от Ермака до Камской ГЭС <span class="gold">◆</span></p>
+  <p style="margin-top:8px;opacity:.7">Учебный проект • Пермь, 2026</p>
+</footer>
+
+<script>
+document.querySelectorAll('.tabs-nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabs-nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
